@@ -126,6 +126,8 @@ module common_pom_var
        &  idave          , & ! daily average output
        &  ilbc           , & ! Lateral boudary condition
        &  issf           , & ! fresh water flux
+       &  iclim_atm      , & ! atmospheric forcing (0: daily, 1: climatology)
+       &  iclim_riv      , & ! river forcing       (0: daily, 1: climatology)
        &  ithf_ws        , & ! turbulent heat flux & wind stress algorithm
        &  nitera         , & ! number of iterations for Smolarkiewicz scheme
        &  npg            , & ! pressure gradient scheme

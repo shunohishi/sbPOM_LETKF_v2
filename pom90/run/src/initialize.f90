@@ -78,8 +78,13 @@ subroutine read_input
        & write_rst,write_rst_file,write_iau_file, &
        & budget,days,prtd1,prtd2, &
        & swtch, &
-       & ts_nudge,ti_nudge,ss_nudge,si_nudge
+       & ts_nudge,ti_nudge,ss_nudge,si_nudge, &
+       & iclim_atm,iclim_riv
 
+  ! default
+  iclim_atm=0 !0: daily, 1: climatology
+  iclim_riv=0
+  
   ! read input namelist
   open(idevinout,file='pom.nml',status='old')
   read(idevinout,nml=pom_nml)
@@ -320,7 +325,9 @@ subroutine read_input
      write(6,'('' budget     = '',i10)') budget       
      write(6,'('' idave      = '',i10)') idave       
      write(6,'('' ilbc       = '',i10)') ilbc       
-     write(6,'('' issf       = '',i10)') issf        
+     write(6,'('' issf       = '',i10)') issf
+     write(6,'('' iclim_atm  = '',i10)') iclim_atm
+     write(6,'('' iclim_riv  = '',i10)') iclim_riv
      write(6,'('' ithf_ws    = '',i10)') ithf_ws
      write(6,'('' ispadv     = '',i10)') ispadv
      write(6,'('' smoth      = '',f10.4)') smoth

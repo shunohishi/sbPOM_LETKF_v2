@@ -57,6 +57,8 @@ while(${IMEM} <= ${NMEM})
   ti_nudge = ${TI_NUDGE}
   ss_nudge = ${SS_NUDGE}
   si_nudge = ${SI_NUDGE}
+  iclim_atm = 0
+  iclim_riv = 0
 /
 EOF
 

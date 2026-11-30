@@ -58,8 +58,12 @@ while ( $iyr <= $edate[1] )
 	else
 	    @ iday = 31
 	endif
+
+	set yyyy=`printf "%04d" ${iyr}`
+	set mm=`printf "%02d" ${imon}`
+	set dd=`printf "%02d" ${iday}`
 	
-	echo "Date: ${iyr} ${imon} ${iday}"
+	echo "Date: ${yyyy}${mm}${dd}"
 	
 	#---Copy ensemble restart file from JSPACE
 	if(${iswitch_copy_jspace} == "on")then
@@ -68,7 +72,16 @@ while ( $iyr <= $edate[1] )
 		exit
 	    endif	    
 	endif
-	    
+
+	#---Ensemble mean
+	if(! -d ${dir}/${letkf}/output/mean)then
+	    mkdir -p ${dir}/${letkf}/output/mean
+	endif
+
+	cp -v ${dir}/${letkf}/output/00001/restart.${yyyy}${mm}${dd}.nc \
+	${dir}/${letkf}/output/mean/restart.${yyyy}${mm}${dd}.nc
+
+	
         #---Execute
 	csh submit_job.csh ${dir} ${letkf} ${iyr} ${imon} ${iday} ${nmem} ${machine} ${RSCUNIT}
 

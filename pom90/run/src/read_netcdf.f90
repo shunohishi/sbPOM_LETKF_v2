@@ -1503,13 +1503,20 @@ subroutine read_atm_netcdf
         call julian_ymd(int(julday_start+time+atmtime_dayint),iyr,imon,iday)
         ihour=(julday_start+time+atmtime_dayint-int(julday_start+time+atmtime_dayint))*24.d0
      end if
+
+     !Read Climatology at Leap year (climatology has 365 days)
+     if(iclim_atm == 1 .and. imon == 2 .and. iday == 29) iday=28
      
      write(yyyy,'(i4.4)') iyr
      write(mm,'(i2.2)') imon
      write(dd,'(i2.2)') iday
      write(hh,'(i2.2)') ihour
 
-     netcdf_atm_file="in/atm/atm."//yyyy//mm//dd//".nc"
+     if(iclim_atm == 1)then
+        write(netcdf_atm_file,'(''in/'',a,''.atm_clim.nc'')') trim(netcdf_file)
+     else
+        netcdf_atm_file="in/atm/atm."//yyyy//mm//dd//".nc"
+     end if     
      if(my_task == master_task) write(*,'(/''reading file '',a)') trim(netcdf_atm_file)
 
      if(lpnetcdf)then
@@ -1525,7 +1532,13 @@ subroutine read_atm_netcdf
      end if
         
      !---it
-     it=nint(ihour/(atmtime_dayint*24.d0))+1
+     if(iclim_atm == 1)then
+        call ymd_julian(1,imon,iday,ijul_ens)
+        call ymd_julian(1,1,1,ijul)
+        it=(ijul_ens-ijul)/atmtime_dayint+nint(ihour/(atmtime_dayint*24.d0))+1
+     else
+        it=nint(ihour/(atmtime_dayint*24.d0))+1
+     end if     
      
      if(my_task == master_task)then
         write(6,'(a,i10)') 'atm step: ',it
@@ -1833,6 +1846,7 @@ subroutine read_riv_netcdf
   integer k
   integer iyr,imon,iday,ihour
   integer it
+  integer ijul,ijul_ens
 
   real(kind = r_sngl) loc2d_sngl(im,jm)
   real(kind = r_size) loc2d_size(im,jm)
@@ -1854,6 +1868,9 @@ subroutine read_riv_netcdf
         call julian_ymd(int(julday_start+time+rivtime_dayint),iyr,imon,iday)
         ihour=(julday_start+time+rivtime_dayint-int(julday_start+time+rivtime_dayint))*24.d0
      end if
+
+     !Climatology at Leap year (climatology has 365 days)
+     if(iclim_riv == 1 .and. imon == 2 .and. iday == 29) iday=28
      
      write(yyyy,'(i4.4)') iyr
      write(mm,'(i2.2)') imon
@@ -1861,7 +1878,11 @@ subroutine read_riv_netcdf
      write(hh,'(i2.2)') ihour
 
      ! open netcdf fresh water flux file
-     netcdf_riv_file="in/river/river."//yyyy//mm//dd//".nc"
+     if(iclim_riv == 1)then
+        write(netcdf_riv_file,'(''in/'',a,''.river_clim.nc'')') trim(netcdf_file)
+     else
+        netcdf_riv_file="in/river/river."//yyyy//mm//dd//".nc"
+     end if
      if(my_task == master_task) write(*,'(/''reading file '',a)') trim(netcdf_riv_file)
 
      if(lpnetcdf)then
@@ -1878,7 +1899,13 @@ subroutine read_riv_netcdf
      end if
         
      !---it
-     it=nint(ihour/(rivtime_dayint*24.d0))+1
+     if(iclim_riv == 1)then
+        call ymd_julian(1,imon,iday,ijul_ens)
+        call ymd_julian(1,1,1,ijul)
+        it=(ijul_ens-ijul)/rivtime_dayint+nint(ihour/(rivtime_dayint*24.d0))+1
+     else
+        it=nint(ihour/(rivtime_dayint*24.d0))+1
+     end if
      
      if(my_task == master_task)then
         write(6,'(a,i10)') 'river step: ',it

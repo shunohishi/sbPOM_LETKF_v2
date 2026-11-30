@@ -44,10 +44,3 @@ while($imem <= $nmem)
     @ imem++
 
 end
-
-#---Ensemble mean
-if(! -d ${dir}/${letkf}/output/mean)then
-    mkdir -p ${dir}/${letkf}/output/mean
-endif
-
-cp -v ${dir}/${letkf}/output/00001/restart.${yyyy}${mm}${dd}.nc ${dir}/${letkf}/output/mean/restart.${yyyy}${mm}${dd}.nc
